@@ -1,0 +1,41 @@
+import { RequestHandler } from "express";
+import {
+    categoryIdSchema,
+    createCategoryValidator,
+    updateCategorySchema,
+} from "../validators/category.validator";
+import * as categoryService from "../services/categories.service";
+import { AppError } from "../utils/apperror";
+
+export const createCategory: RequestHandler = async (req, res) => {
+    const data = createCategoryValidator.parse(req.body);
+    const category = await categoryService.createCategory(data);
+
+    res.status(201).json({ error: null, data: category });
+};
+
+export const listCategories: RequestHandler = async (req, res) => {
+    const categories = await categoryService.listCategories();
+    res.status(200).json({ error: null, data: categories });
+};
+
+export const updateCategory: RequestHandler = async (req, res) => {
+    const { id } = categoryIdSchema.parse(req.params);
+    const data = updateCategorySchema.parse(req.body);
+
+    const updatedCategory = await categoryService.updateCategory(id, data);
+
+    if (!updatedCategory) throw new AppError("Categoria não encontrada", 404);
+
+    res.status(200).json({ error: null, data: updatedCategory });
+};
+
+export const deleteCategory: RequestHandler = async (req, res) => {
+    const { id } = categoryIdSchema.parse(req.params);
+
+    const deletedCategory = await categoryService.deleteCategory(id);
+
+    if (!deletedCategory) throw new AppError("Categoria não encontrada", 404);
+
+    res.status(200).json({ error: null, data: deletedCategory });
+};
