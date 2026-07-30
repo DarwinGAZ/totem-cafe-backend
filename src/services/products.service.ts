@@ -1,4 +1,4 @@
-import { eq, isNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../db/connection";
 import { NewProduct, products } from "../db/schema";
 
@@ -12,6 +12,20 @@ export const listProducts = async () => {
         .select()
         .from(products)
         .where(isNull(products.deletedAt));
+
+    return result;
+};
+
+export const getProductsByCategory = async (categoryId: string) => {
+    const result = await db
+        .select()
+        .from(products)
+        .where(
+            and(
+                eq(products.categoryId, categoryId),
+                isNull(products.deletedAt),
+            ),
+        );
 
     return result;
 };

@@ -1,5 +1,6 @@
 import {
     boolean,
+    doublePrecision,
     integer,
     numeric,
     pgTable,
@@ -12,13 +13,13 @@ import { categories } from "./categories";
 export const products = pgTable("products", {
     id: uuid("id").primaryKey().defaultRandom(),
     name: text("name").notNull(),
-    categoryId: uuid("category_id")
+    categoryId: uuid("categoryId")
         .notNull()
         .references(() => categories.id),
     description: text("description"),
     available: boolean("available").notNull().default(false),
     image: text("image"),
-    unitPrice: integer("unit_price").notNull(),
+    unitPrice: doublePrecision("unitPrice").notNull(),
     quantity: integer("quantity").notNull().default(0),
     deletedAt: timestamp("deleted_at"),
     createdAt: timestamp("created_at").notNull().defaultNow(),

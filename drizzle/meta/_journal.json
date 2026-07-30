@@ -22,6 +22,41 @@
       "when": 1785301298582,
       "tag": "0002_supreme_the_renegades",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1785336700752,
+      "tag": "0003_spooky_puppet_master",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1785336857840,
+      "tag": "0004_flippant_darkstar",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1785337015970,
+      "tag": "0005_quick_calypso",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1785338677721,
+      "tag": "0006_lethal_captain_flint",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1785352147837,
+      "tag": "0007_free_bloodstorm",
+      "breakpoints": true
     }
   ]
 }

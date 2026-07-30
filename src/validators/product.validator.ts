@@ -8,9 +8,8 @@ export const createProductValidator = z.object({
     image: z.string().optional(),
     unitPrice: z.coerce
         .number()
-        .int()
         .positive({ message: "Preço unitário inválido" }),
-    quantity: z
+    quantity: z.coerce
         .number()
         .int()
         .nonnegative({ message: "Quantidade inválida" })
@@ -35,10 +34,9 @@ export const updateProductSchema = z.object({
     image: z.string().optional(),
     unitPrice: z.coerce
         .number()
-        .int()
         .positive({ message: "Preço unitário inválido" })
         .optional(),
-    quantity: z
+    quantity: z.coerce
         .number()
         .int()
         .nonnegative({ message: "Quantidade inválida" })

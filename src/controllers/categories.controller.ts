@@ -8,7 +8,14 @@ import * as categoryService from "../services/categories.service";
 import { AppError } from "../utils/apperror";
 
 export const createCategory: RequestHandler = async (req, res) => {
-    const data = createCategoryValidator.parse(req.body);
+    const categoryData = { ...req.body };
+
+    if (req.file) {
+        categoryData.image = `/uploads/${req.file.filename}`;
+    }
+
+    const data = createCategoryValidator.parse(categoryData);
+
     const category = await categoryService.createCategory(data);
 
     res.status(201).json({ error: null, data: category });
@@ -21,7 +28,14 @@ export const listCategories: RequestHandler = async (req, res) => {
 
 export const updateCategory: RequestHandler = async (req, res) => {
     const { id } = categoryIdSchema.parse(req.params);
-    const data = updateCategorySchema.parse(req.body);
+
+    const updateData = { ...req.body };
+
+    if (req.file) {
+        updateData.image = `/uploads/${req.file.filename}`;
+    }
+
+    const data = updateCategorySchema.parse(updateData);
 
     const updatedCategory = await categoryService.updateCategory(id, data);
 

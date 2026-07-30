@@ -1,0 +1,1 @@
+ALTER TABLE "products" ALTER COLUMN "unitPrice" SET DATA TYPE double precision;
