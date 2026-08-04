@@ -2,6 +2,7 @@ import { RequestHandler } from "express";
 import {
     categoryIdSchema,
     createCategoryValidator,
+    listCategoriesSchema,
     updateCategorySchema,
 } from "../validators/category.validator";
 import * as categoryService from "../services/categories.service";
@@ -22,7 +23,9 @@ export const createCategory: RequestHandler = async (req, res) => {
 };
 
 export const listCategories: RequestHandler = async (req, res) => {
-    const categories = await categoryService.listCategories();
+    const { includeProductCount } = listCategoriesSchema.parse(req.query);
+    const categories =
+        await categoryService.listCategories(includeProductCount);
     res.status(200).json({ error: null, data: categories });
 };
 

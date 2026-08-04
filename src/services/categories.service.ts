@@ -1,4 +1,4 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../db/connection";
 import { categories, NewCategory, products } from "../db/schema";
 import { AppError } from "../utils/apperror";
@@ -8,13 +8,30 @@ export const createCategory = async (data: NewCategory) => {
     return result[0];
 };
 
-export const listCategories = async () => {
-    const result = await db
+export const listCategories = async (includeProductCount: boolean = false) => {
+    if (includeProductCount) {
+        const categoriesWithCount = await db
+            .select({
+                id: categories.id,
+                name: categories.name,
+                image: categories.image,
+                createdAt: categories.createdAt,
+                productCount: sql<number>`count(${products.id})::int`,
+            })
+            .from(categories)
+            .leftJoin(products, eq(categories.id, products.categoryId))
+            .where(isNull(categories.deletedAt))
+            .groupBy(categories.id);
+
+        return categoriesWithCount;
+    }
+
+    const basicCategories = await db
         .select()
         .from(categories)
         .where(isNull(categories.deletedAt));
 
-    return result;
+    return basicCategories;
 };
 
 export const updateCategory = async (

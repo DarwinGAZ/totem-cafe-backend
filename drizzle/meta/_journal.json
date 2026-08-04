@@ -57,6 +57,41 @@
       "when": 1785352147837,
       "tag": "0007_free_bloodstorm",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1785547271647,
+      "tag": "0008_heavy_hellcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1785556022071,
+      "tag": "0009_gorgeous_the_fury",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1785786647019,
+      "tag": "0010_steep_ravenous",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1785856118626,
+      "tag": "0011_large_senator_kelly",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1785871474403,
+      "tag": "0012_light_ultimatum",
+      "breakpoints": true
     }
   ]
 }

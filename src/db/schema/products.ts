@@ -17,7 +17,7 @@ export const products = pgTable("products", {
         .notNull()
         .references(() => categories.id),
     description: text("description"),
-    available: boolean("available").notNull().default(false),
+    available: boolean("available").notNull().default(true),
     image: text("image"),
     unitPrice: doublePrecision("unitPrice").notNull(),
     quantity: integer("quantity").notNull().default(0),

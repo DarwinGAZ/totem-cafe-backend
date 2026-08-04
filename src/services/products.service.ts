@@ -1,19 +1,53 @@
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, ilike, isNull, sql } from "drizzle-orm";
 import { db } from "../db/connection";
-import { NewProduct, products } from "../db/schema";
+import { categories, NewProduct, products } from "../db/schema";
 
 export const createProduct = async (data: NewProduct) => {
     const result = await db.insert(products).values(data).returning();
     return result[0];
 };
 
-export const listProducts = async () => {
+export const listProducts = async (
+    offset: number = 0,
+    limit: number = 10,
+    name?: string,
+) => {
+    const whereCondition = name
+        ? sql`${products.deletedAt} IS NULL AND ${ilike(products.name, `%${name}%`)}`
+        : isNull(products.deletedAt);
+
+    const productsList = await db
+        .select({
+            id: products.id,
+            name: products.name,
+            image: products.image,
+            description: products.description,
+            available: products.available,
+            categoryId: products.categoryId,
+            categoryName: categories.name,
+            unitPrice: products.unitPrice,
+            quantity: products.quantity,
+            createdAt: products.createdAt,
+            updatedAt: products.updatedAt,
+        })
+        .from(products)
+        .leftJoin(categories, eq(products.categoryId, categories.id))
+        .where(whereCondition)
+        .offset(offset)
+        .limit(limit);
+
+    return productsList;
+};
+
+export const getProductById = async (id: string) => {
     const result = await db
         .select()
         .from(products)
-        .where(isNull(products.deletedAt));
+        .where(eq(products.id, id))
+        .limit(1);
 
-    return result;
+    if (!result[0]) return null;
+    return result[0];
 };
 
 export const getProductsByCategory = async (categoryId: string) => {

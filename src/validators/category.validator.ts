@@ -13,3 +13,7 @@ export const updateCategorySchema = z.object({
     name: z.string().min(1, "Nome é obrigatório").max(255).optional(),
     image: z.string().optional(),
 });
+
+export const listCategoriesSchema = z.object({
+    includeProductCount: z.coerce.boolean().optional().default(false),
+});

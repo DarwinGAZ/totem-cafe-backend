@@ -42,3 +42,9 @@ export const updateProductSchema = z.object({
         .nonnegative({ message: "Quantidade inválida" })
         .optional(),
 });
+
+export const listProductsSchema = z.object({
+    name: z.string().min(2, "Nome do produto pequeno").optional(),
+    offset: z.coerce.number().int().min(0).optional().default(0),
+    limit: z.coerce.number().int().min(1).optional().default(10),
+});
