@@ -23,7 +23,7 @@ export const listMoves: RequestHandler = async (req, res) => {
 
 export const deleteMove: RequestHandler = async (req, res) => {
     const { id } = moveIdSchema.parse(req.params);
-    const deletedMove = moveService.deleteMove(id);
+    const deletedMove = await moveService.deleteMove(id);
 
     if (!deletedMove) throw new AppError("Erro ao deletar movimentação", 500);
 

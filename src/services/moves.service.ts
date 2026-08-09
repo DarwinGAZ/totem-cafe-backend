@@ -1,4 +1,4 @@
-import { and, desc, eq, gte, lte } from "drizzle-orm";
+import { and, desc, eq, gte, isNull, lte } from "drizzle-orm";
 import { db } from "../db/connection";
 import { moves, NewMove, orders } from "../db/schema";
 
@@ -35,7 +35,12 @@ export const listMoves = async (query: {
         })
         .from(moves)
         .leftJoin(orders, eq(moves.orderId, orders.id))
-        .where(conditions.length ? and(...conditions) : undefined)
+        .where(
+            and(
+                isNull(moves.deletedAt),
+                conditions.length ? and(...conditions) : undefined,
+            ),
+        )
         .orderBy(desc(moves.createdAt))
         .offset(offset)
         .limit(query.limit);
@@ -44,5 +49,11 @@ export const listMoves = async (query: {
 };
 
 export const deleteMove = async (id: string) => {
-    const result = db.update(moves).set({ deletedAt: new Date() }).returning();
+    const result = await db
+        .update(moves)
+        .set({ deletedAt: new Date() })
+        .where(eq(moves.id, id))
+        .returning();
+
+    return result;
 };

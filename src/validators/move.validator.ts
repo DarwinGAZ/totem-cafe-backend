@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const createMoveSchema = z.object({
     type: z.enum(["in", "out"]),
-    category: z.enum(["expense", "withdrawal", "supply", "other"]),
+    category: z.enum(["expense", "withdrawal", "supply", "other", "sale"]),
     amount: z.number().positive(),
     description: z.string().optional(),
 });

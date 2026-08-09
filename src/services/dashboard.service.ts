@@ -38,7 +38,7 @@ export const getMovesSummary = async (range: DateRangeInput) => {
             count: sql<number>`COUNT(*)`,
         })
         .from(moves)
-        .where(conditions.length ? and(...conditions) : undefined)
+        .where(and(...conditions, isNull(moves.deletedAt)))
         .groupBy(moves.type);
 
     const summary = {
@@ -67,7 +67,7 @@ export const getMovesGraph = async (range: DateRangeInput) => {
             totalValue: sql<number>`SUM(${moves.amount})`,
         })
         .from(moves)
-        .where(and(...conditions))
+        .where(and(...conditions, isNull(moves.deletedAt)))
         .groupBy(dateFormatted)
         .orderBy(dateFormatted);
 
