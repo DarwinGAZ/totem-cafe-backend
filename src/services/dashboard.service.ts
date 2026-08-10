@@ -56,7 +56,25 @@ export const getMovesSummary = async (range: DateRangeInput) => {
     return summary;
 };
 
-export const getMovesGraph = async (range: DateRangeInput) => {
+export const getMovesGraphIn = async (range: DateRangeInput) => {
+    const conditions = [eq(moves.type, "in"), ...buildDateConditions(range)];
+
+    const dateFormatted = sql<string>`TO_CHAR(${moves.createdAt}, 'YYYY-MM-DD')`;
+
+    const results = await db
+        .select({
+            date: dateFormatted,
+            totalValue: sql<number>`SUM(${moves.amount})`,
+        })
+        .from(moves)
+        .where(and(...conditions, isNull(moves.deletedAt)))
+        .groupBy(dateFormatted)
+        .orderBy(dateFormatted);
+
+    return results.map((r) => ({ ...r, totalValue: Number(r.totalValue) }));
+};
+
+export const getMovesGraphOut = async (range: DateRangeInput) => {
     const conditions = [eq(moves.type, "out"), ...buildDateConditions(range)];
 
     const dateFormatted = sql<string>`TO_CHAR(${moves.createdAt}, 'YYYY-MM-DD')`;

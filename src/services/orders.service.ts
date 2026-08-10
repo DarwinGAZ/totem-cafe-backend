@@ -90,6 +90,7 @@ export const createOrder = async (data: CreateOrderInput) => {
             .values({
                 code: nextCode,
                 totalPrice,
+                method: data.method,
             })
             .returning();
 
@@ -156,4 +157,26 @@ export const deleteOrder = async (id: string) => {
 
     if (!result[0]) return null;
     return result[0];
+};
+
+export const getOrderById = async (id: string) => {
+    const result = await db
+        .select()
+        .from(orders)
+        .where(eq(orders.id, id))
+        .limit(1);
+
+    if (!result || result.length === 0) return null;
+
+    const order = result[0];
+
+    const items = await db
+        .select()
+        .from(orderItems)
+        .where(eq(orderItems.orderId, id));
+
+    return {
+        ...order,
+        items: items,
+    };
 };

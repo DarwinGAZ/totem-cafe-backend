@@ -14,8 +14,14 @@ export const getMovesSummary: RequestHandler = async (req, res) => {
     res.status(200).json({ error: null, data });
 };
 
-export const getMovesGraph: RequestHandler = async (req, res) => {
+export const getMovesGraphOut: RequestHandler = async (req, res) => {
     const query = dateRangeSchema.parse(req.query);
-    const data = await dashboardService.getMovesGraph(query);
+    const data = await dashboardService.getMovesGraphOut(query);
+    res.status(200).json({ error: null, data });
+};
+
+export const getMovesGraphIn: RequestHandler = async (req, res) => {
+    const query = dateRangeSchema.parse(req.query);
+    const data = await dashboardService.getMovesGraphIn(query);
     res.status(200).json({ error: null, data });
 };

@@ -11,6 +11,7 @@ export const createOrderSchema = z.object({
     items: z
         .array(createOrderItemSchema)
         .min(1, "O pedido precisa ter pelo menos um item"),
+    method: z.enum(["pix", "debit", "credit", "cash"]),
 });
 
 export const orderIdSchema = z.object({

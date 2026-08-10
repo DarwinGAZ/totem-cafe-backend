@@ -41,3 +41,12 @@ export const deleteOrder: RequestHandler = async (req, res) => {
 
     res.status(200).json({ error: null, data: deletedOrder });
 };
+
+export const getOrderById: RequestHandler = async (req, res) => {
+    const { id } = orderIdSchema.parse(req.params);
+    const order = await orderService.getOrderById(id);
+
+    if (!order) throw new AppError("Pedido nao encontrado", 404);
+
+    res.status(200).json({ error: null, data: order });
+};
