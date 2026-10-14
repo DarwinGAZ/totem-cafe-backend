@@ -6,6 +6,7 @@ import userRoutes from "./user.routes";
 import ordersRoutes from "./orders.routes";
 import movesRoutes from "./moves.routes";
 import dashboardRoutes from "./dashboard.routes";
+import printerRoutes from "./printer.routes";
 
 const router = Router();
 
@@ -20,5 +21,6 @@ router.use("/users", userRoutes);
 router.use("/orders", ordersRoutes);
 router.use("/moves", movesRoutes);
 router.use("/dashboard", dashboardRoutes);
+router.use("/printer", printerRoutes);
 
 export default router;
